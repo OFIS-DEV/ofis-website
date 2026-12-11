@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { Link } from "react-router";
 import { getSiteMetadata } from "../../data/siteMetadata";
 import { getRegulators } from "../../data/regulators";
+import { getLegalGroups } from "../../data/legalDocuments";
 import { useLanguage } from "../../context/LanguageContext";
 import PdfModal from "../ui/PdfModal";
 import orchestraWhite from "../../assets/images/OrchestraWhite.png";
@@ -23,14 +24,7 @@ export default function Footer() {
     { label: "Contact", path: "/contact" },
   ];
 
-  const legalLinks = [
-    { label: t("footer", "termsOrchestra"), src: "/docs/voorwaarden-orchestra-bv.pdf" },
-    { label: t("footer", "termsGA"), src: "/docs/voorwaarden-orchestra-ga.pdf" },
-    { label: t("footer", "termsMyOrchestra"), src: "/docs/voorwaarden-myorchestra.pdf" },
-    { label: t("footer", "privacyCookie"), src: "/docs/privacy-cookieverklaring.pdf" },
-    { label: t("footer", "sustainability"), src: "/docs/duurzaamheid.pdf" },
-    { label: t("footer", "remuneration"), src: "/docs/beloningsbeleid.pdf" },
-  ];
+  const legalGroups = getLegalGroups(language);
 
   return (
     <>
@@ -86,18 +80,29 @@ export default function Footer() {
               <h4 className="text-sm font-semibold tracking-wider uppercase text-gold-400 mb-6">
                 {t("footer", "legal")}
               </h4>
-              <ul className="space-y-3">
-                {legalLinks.map((link) => (
-                  <li key={link.label}>
-                    <button
-                      onClick={() => openPdf(link.src, link.label)}
-                      className="text-sm text-navy-300 hover:text-white transition-colors duration-200 cursor-pointer text-left"
-                    >
-                      {link.label}
-                    </button>
-                  </li>
+              <div className="divide-y divide-navy-800">
+                {legalGroups.map((group, i) => (
+                  <div key={group.title ?? i} className="py-4 first:pt-0 last:pb-0">
+                    {group.title && (
+                      <p className="text-xs font-semibold text-white mb-3">
+                        {group.title}
+                      </p>
+                    )}
+                    <ul className="space-y-2.5">
+                      {group.links.map((link) => (
+                        <li key={link.src}>
+                          <button
+                            onClick={() => openPdf(link.src, link.label)}
+                            className="text-sm text-navy-300 hover:text-white transition-colors duration-200 cursor-pointer text-left"
+                          >
+                            {link.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
             {/* Contact */}
