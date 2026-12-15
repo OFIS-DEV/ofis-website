@@ -5,7 +5,7 @@ import { getRegulators } from "../../data/regulators";
 import { getLegalGroups } from "../../data/legalDocuments";
 import { useLanguage } from "../../context/LanguageContext";
 import PdfModal from "../ui/PdfModal";
-import orchestraWhite from "../../assets/images/OrchestraWhite.png";
+import orchestraWhite from "../../assets/images/orchestra-logo-white.svg";
 
 export default function Footer() {
   const { language, t } = useLanguage();
@@ -36,8 +36,8 @@ export default function Footer() {
             <div>
               <img
                 src={orchestraWhite}
-                alt="Orchestra"
-                className="h-8 w-auto mb-4"
+                alt="Orchestra private office, charity office"
+                className="h-14 w-auto mb-6"
               />
               <p className="text-navy-300 text-sm leading-relaxed mb-6">
                 {meta.description}
