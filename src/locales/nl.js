@@ -752,7 +752,14 @@ export default {
     faq6Question: "Kan ons bestuur eerst een second opinion krijgen?",
     faq6Answer: "Ja natuurlijk. Veel besturen beginnen daarmee. Wij geven graag een onafhankelijke beoordeling van hoe uw stichting op dit moment financieel is georganiseerd — beleggingsstrategie, kostenposities, administratieve inrichting, governance-discipline, compliance — zonder enige verplichting tot samenwerking. Voor veel besturen is dat het eerste moment waarop het volledige financiële plaatje van de eigen stichting op één pagina staat.",
   },
+  documents: {
+    title: "Documenten",
+    subtitle: "Hier vindt u onze actuele voorwaarden, verklaringen en overeenkomsten. Elk document opent als PDF in een nieuw tabblad.",
+    otherTitle: "Overige documenten",
+  },
+
   titles: {
+    documents: "Documenten",
     home: "Home",
     myOrchestra: "MyOrchestra",
     fixedFee: "Vaste vergoeding voor stichtingen",

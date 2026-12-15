@@ -911,7 +911,14 @@ export default {
     faq6Answer:
       "Yes, of course. Many boards begin there. We are happy to give an independent assessment of how your foundation is currently organised financially — investment strategy, cost positions, administrative setup, governance discipline, compliance — without any obligation to engage further. For many boards this is the first time the full financial picture of their own foundation appears on a single page.",
   },
+  documents: {
+    title: "Documents",
+    subtitle: "Our current terms, statements and agreements. Each document opens as a PDF in a new tab. The documents are in Dutch.",
+    otherTitle: "Other documents",
+  },
+
   titles: {
+    documents: "Documents",
     home: "Home",
     myOrchestra: "MyOrchestra",
     fixedFee: "Fixed fee for foundations",
